@@ -326,7 +326,7 @@
     border-radius: 0;
     box-shadow: none;
     font-size: 9.9pt;
-    line-height: 1.38;
+    line-height: 1.34;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -358,7 +358,7 @@
   }
 
   .cv-section {
-    margin-top: 13pt;
+    margin-top: 11pt;
   }
 
   .cv-section h2 {
