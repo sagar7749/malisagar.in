@@ -64,7 +64,7 @@
         "about": { "@id": "https://malisagar-in.vercel.app/#person" },
         "mainEntity": { "@id": "https://malisagar-in.vercel.app/#person" },
         "primaryImageOfPage": "https://malisagar-in.vercel.app/img/og-image.jpg",
-        "dateModified": "2026-11-19T16:30:00+05:30",
+        "dateModified": "2026-12-11T10:15:00+05:30",
         "inLanguage": "en"
       },
       {
@@ -86,7 +86,7 @@
           { "@type": "CollegeOrUniversity", "name": "S.S. Agrawal Institute of Computer Science, Navsari" },
           { "@type": "CollegeOrUniversity", "name": "Government Science College, Valod" }
         ],
-        "knowsAbout": ["React.js", "TypeScript", "JavaScript", "Redux Toolkit", "Tailwind CSS", "Node.js", "Express.js", "Laravel", "PHP", "REST APIs", "PostgreSQL", "MySQL", "MongoDB", "Three.js", "React Three Fiber", "GSAP", "Figma"],
+        "knowsAbout": ["React.js", "TypeScript", "JavaScript", "Redux Toolkit", "Tailwind CSS", "Node.js", "Fastify", "Express.js", "Socket.IO", "Electron", "Laravel", "PHP", "REST APIs", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Three.js", "React Three Fiber", "GSAP", "Figma"],
         "knowsLanguage": ["English", "Hindi", "Gujarati", "Marathi"],
         "sameAs": [
           "https://www.linkedin.com/in/sagar-mali-136841119/",
@@ -316,10 +316,10 @@
             </div>
           </figure>
           <div class="project-info">
-            <p class="project-label">Professional · Dignizant · 2022–now</p>
-            <p>An all-in-one workspace where teams chat in channels and threads, plan work on boards, share files and meet over video. I build its messaging experience: a component library from Figma across five breakpoints, mentions for people, channels, threads, files and boards, and message search with attachment filters.</p>
+            <p class="project-label">Professional · Dignizant · 2024–now</p>
+            <p>An all-in-one workspace where teams chat in channels and threads, plan work on boards, share files and meet over video, on the web and as a desktop app. I work across the stack: AI message translation end to end, on-device live captions for video calls, real-time chat with mentions and search, and UI components from Figma for five breakpoints.</p>
             <ul class="tags" aria-label="Built with">
-              <li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Real-time</li>
+              <li>React</li><li>TypeScript</li><li>Fastify</li><li>PostgreSQL</li><li>Real-time</li>
             </ul>
           </div>
         </article>
@@ -337,8 +337,8 @@
             </div>
           </figure>
           <div class="project-info">
-            <p class="project-label">Professional · Dignizant</p>
-            <p>Cloud software that construction estimators use to measure areas, lengths and quantities straight from drawings and turn them into material lists. I built measuring on uploaded PDF drawings and integrated PDFTron for PDF markup and xBIM for BIM (IFC) models.</p>
+            <p class="project-label">Professional · Dignizant · 2022–2025</p>
+            <p>Cloud software that construction estimators use to measure areas, lengths and volumes on PDF drawings and turn them into bills of quantities. I built its drawing markup on PDFTron, the calculation module that turns measurements into material quantities, and the xBIM integration for BIM (IFC) models.</p>
             <ul class="tags" aria-label="Built with">
               <li>React</li><li>PDFTron</li><li>xBIM</li><li>BIM / IFC</li>
             </ul>
@@ -430,7 +430,7 @@
           <li class="job reveal">
             <div class="job-meta">
               <span class="job-date">May 2022 – Present</span>
-              <span class="job-place">Adajan, Surat</span>
+              <span class="job-place">Surat</span>
             </div>
             <div class="job-body">
               <div class="job-title">
@@ -440,17 +440,19 @@
                   <p class="company">Dignizant Technologies</p>
                 </div>
               </div>
-              <h4>Team collaboration platform</h4>
+              <h4>Team collaboration platform (SaaS)</h4>
               <ul>
-                <li>Built UI components from Figma for five breakpoints: chat header, input panel, emoji and GIF pickers, media preview and context menus.</li>
-                <li>Built a mention system for users, channels, threads, files, folders, objects and boards, plus drawer panels for channel details, members and access.</li>
-                <li>Added message search with file and object mentions and attachment-type filters, and fixed a privacy bug that exposed private channel names in previews.</li>
-                <li>Introduced an AI-assisted workflow with Claude Code and Figma MCP, reusing shared design tokens and hooks.</li>
+                <li>Built AI message translation end to end (Fastify, PostgreSQL, Redis, React). Translations are cached per message, language and content hash, and a Redis lock collapses concurrent requests, so the model is never called twice for the same text.</li>
+                <li>Built live captions for video calls: speech is recognised on the user’s device (Whisper in a Web Worker) and shared with everyone in the call over LiveKit, including the Electron call window.</li>
+                <li>Built real-time chat over Socket.IO: mentions for users, channels, threads, files and boards, thread pins, “Seen by” receipts, typing indicators, drafts and message search with attachment filters.</li>
+                <li>Wrote Node.js APIs with Fastify, Prisma and PostgreSQL, and tightened privacy and access control in calls, the AI assistant and channel previews.</li>
+                <li>Built UI components from Figma for five breakpoints with Claude Code and Figma MCP, tested with Vitest and Playwright.</li>
               </ul>
               <h4>Construction takeoff &amp; estimation tool</h4>
               <ul>
-                <li>Built an app to measure areas and quantities on uploaded PDF drawings.</li>
-                <li>Integrated PDFTron for PDF markup and xBIM for BIM (IFC) models.</li>
+                <li>Built drawing markup on PDFTron WebViewer: line, area and reduction annotations, a draggable toolbar and copy/paste of annotations.</li>
+                <li>Built the rows and calculation module that turns measurements into material quantities with variables and formulas.</li>
+                <li>Integrated xBIM for BIM (IFC) models and extended the export to third-party estimating software.</li>
               </ul>
             </div>
           </li>
@@ -493,6 +495,7 @@
               <ul>
                 <li>Developed the website for Atique Health Care.</li>
                 <li>Built a GST billing and stock management product in PHP.</li>
+                <li>Built a daily expense and income tracker with reports (PHP, MySQL, jQuery, Ajax).</li>
               </ul>
             </div>
           </li>
@@ -522,10 +525,10 @@
       <div class="marquee">
         <div class="marquee-track">
           <ul>
-            <li>React.js</li><li>TypeScript</li><li>JavaScript</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>Ant Design</li><li>Vite</li><li>Three.js</li><li>React Three Fiber</li><li>GSAP</li><li>Node.js</li><li>Express.js</li><li>Laravel</li><li>PHP</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Vitest</li><li>Playwright</li><li>Stripe</li><li>Agora</li><li>Figma</li><li>Claude Code</li><li>GitHub Actions</li>
+            <li>React.js</li><li>TypeScript</li><li>JavaScript</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>Ant Design</li><li>Vite</li><li>Electron</li><li>Three.js</li><li>React Three Fiber</li><li>GSAP</li><li>Node.js</li><li>Fastify</li><li>Express.js</li><li>Socket.IO</li><li>Laravel</li><li>PHP</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Vitest</li><li>Playwright</li><li>Stripe</li><li>Agora</li><li>Figma</li><li>Claude Code</li><li>GitHub Actions</li>
           </ul>
           <ul aria-hidden="true">
-            <li>React.js</li><li>TypeScript</li><li>JavaScript</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>Ant Design</li><li>Vite</li><li>Three.js</li><li>React Three Fiber</li><li>GSAP</li><li>Node.js</li><li>Express.js</li><li>Laravel</li><li>PHP</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Vitest</li><li>Playwright</li><li>Stripe</li><li>Agora</li><li>Figma</li><li>Claude Code</li><li>GitHub Actions</li>
+            <li>React.js</li><li>TypeScript</li><li>JavaScript</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>Ant Design</li><li>Vite</li><li>Electron</li><li>Three.js</li><li>React Three Fiber</li><li>GSAP</li><li>Node.js</li><li>Fastify</li><li>Express.js</li><li>Socket.IO</li><li>Laravel</li><li>PHP</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Vitest</li><li>Playwright</li><li>Stripe</li><li>Agora</li><li>Figma</li><li>Claude Code</li><li>GitHub Actions</li>
           </ul>
         </div>
       </div>

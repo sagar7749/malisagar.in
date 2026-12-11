@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://malisagar-in.vercel.app/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <image:image>
       <image:loc>https://malisagar-in.vercel.app/img/avatar.webp</image:loc>
     </image:image>
@@ -13,6 +13,6 @@
   </url>
   <url>
     <loc>https://malisagar-in.vercel.app/resume.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>

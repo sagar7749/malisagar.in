@@ -1365,7 +1365,7 @@ main,
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 60s linear infinite;
+  animation: marquee 70s linear infinite;
 }
 
 .marquee:hover .marquee-track {

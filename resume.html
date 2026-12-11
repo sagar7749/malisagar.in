@@ -41,7 +41,7 @@
         "isPartOf": { "@id": "https://malisagar-in.vercel.app/#website" },
         "about": { "@id": "https://malisagar-in.vercel.app/#person" },
         "breadcrumb": { "@id": "https://malisagar-in.vercel.app/resume.html#breadcrumb" },
-        "dateModified": "2026-11-19T16:30:00+05:30",
+        "dateModified": "2026-12-11T10:15:00+05:30",
         "inLanguage": "en"
       },
       {
@@ -98,19 +98,20 @@
 
     <section class="cv-section" aria-labelledby="cv-summary">
       <h2 id="cv-summary">Professional Summary</h2>
-      <p>Full-stack developer with 7+ years of experience building web applications with React.js, Node.js, Laravel and the MERN stack, currently at Dignizant, building a team collaboration platform with chat, boards, file sharing and video calls. Strong in React.js, TypeScript and Tailwind CSS, and in AI-assisted workflows (Claude Code, Figma MCP).</p>
+      <p>Full-stack developer with 7+ years of experience building web applications with React.js, Node.js, Laravel and the MERN stack. Currently at Dignizant Technologies on a SaaS collaboration platform with chat, video calls, boards and a file drive, where I built AI message translation end to end (Fastify, PostgreSQL, Redis, React) and on-device live captions for video calls. Strong in React.js, TypeScript, Redux Toolkit and Tailwind CSS, and in AI-assisted development (Claude Code, Figma MCP).</p>
     </section>
 
     <section class="cv-section" aria-labelledby="cv-skills">
       <h2 id="cv-skills">Technical Skills</h2>
       <dl class="cv-skills">
-        <div><dt>Frontend</dt><dd>React.js, TypeScript, JavaScript (ES6+), Redux Toolkit, HTML5, CSS3, Tailwind CSS, Ant Design, Vite, Responsive Design, Three.js, React Three Fiber, GSAP</dd></div>
-        <div><dt>Backend</dt><dd>PHP, Laravel, Node.js, Express.js, REST APIs (web &amp; mobile apps)</dd></div>
-        <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB</dd></div>
+        <div><dt>Frontend</dt><dd>React.js, TypeScript, JavaScript (ES6+), Redux Toolkit, RTK Query, Electron, HTML5, CSS3, Tailwind CSS, Ant Design, Material UI, Vite, Web Workers, Responsive Design, Three.js, React Three Fiber, GSAP</dd></div>
+        <div><dt>Backend</dt><dd>Node.js, Fastify, Express.js, Socket.IO (real-time), Prisma ORM, PHP, Laravel, REST APIs</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, Redis (caching, distributed locks), Firebase</dd></div>
+        <div><dt>AI / LLM</dt><dd>LLM integration (Gemma), Whisper (on-device speech recognition), AI message translation, response caching, Claude Code, Figma MCP</dd></div>
         <div><dt>Testing</dt><dd>Vitest, React Testing Library (unit testing), Playwright (end-to-end)</dd></div>
-        <div><dt>Integrations</dt><dd>Stripe, Agora, PDFTron, xBIM (BIM/IFC), Chrome Extensions</dd></div>
-        <div><dt>Tools</dt><dd>Git, GitHub, GitHub Actions (CI/CD), Figma, Claude Code, Hosting &amp; Deployment</dd></div>
-        <div><dt>Familiar with</dt><dd>Bootstrap, jQuery, Firebase, AWS</dd></div>
+        <div><dt>Integrations</dt><dd>Stripe, LiveKit (WebRTC), Agora, AWS S3, PDFTron, xBIM (BIM/IFC)</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, GitHub Actions (CI/CD), Docker, PM2, pnpm/Turborepo, Sentry, Figma, Hosting &amp; Deployment</dd></div>
+        <div><dt>Familiar with</dt><dd>Bootstrap, jQuery, Ajax, AWS</dd></div>
         <div><dt>Languages</dt><dd>English, Hindi, Gujarati, Marathi</dd></div>
       </dl>
     </section>
@@ -121,19 +122,29 @@
       <article class="cv-job">
         <div class="cv-job-head">
           <h3>MERN Stack Developer — Dignizant Technologies</h3>
-          <p class="cv-meta">May 2022 – Present · Adajan, Surat</p>
+          <p class="cv-meta">May 2022 – Present · Surat</p>
         </div>
-        <h4>Team Collaboration Platform</h4>
+        <h4>Team Collaboration Platform (SaaS) <span class="cv-aside">· React 19, TypeScript, RTK Query, Electron, Fastify, Prisma, PostgreSQL, Redis, Socket.IO, LiveKit (WebRTC), AWS S3</span></h4>
         <ul>
-          <li>Built a library of UI components from Figma designs for five breakpoints, including chat header, input panel, emoji/GIF pickers, media preview and context menus.</li>
-          <li>Built a mention system covering users, channels, threads, files, folders, objects and boards, plus drawer panels for channel details, members and access management.</li>
-          <li>Implemented a message search panel with file/object mention and attachment-type search, and fixed a privacy bug that exposed private channel names in previews.</li>
-          <li>Introduced an AI-assisted workflow using Claude Code with Figma MCP, reusing shared design tokens and hooks to keep components consistent.</li>
+          <li>Full-stack developer for 2+ years (1,250+ commits, 2024–2026) on a secure, EU-hosted collaboration platform with chat, video calls, project boards, a file drive and an AI assistant, on web and desktop (Electron).</li>
+          <li>Built AI message translation end to end across backend and web: only the text nodes of HTML messages are translated, so mentions, links and code stay intact, the output is sanitized, readers get a “Show original” toggle, and admins switch it on per workspace.</li>
+          <li>Controlled AI cost by caching translations per message, language and content hash, so the model is never called twice for the same text and edits are detected automatically; a Redis lock collapses concurrent requests into one model call. It runs on an open model (Gemma) hosted in the EU.</li>
+          <li>Built live captions for video calls: speech is recognised on the user’s device (Whisper in a Web Worker) and sent to everyone in the call over LiveKit data channels, including the Electron pop-out call window; found and fixed a connection-timing bug that silently broke every in-call data message.</li>
+          <li>Improved privacy and access control: per-call identities instead of account IDs in calls, live access checks on the AI assistant’s cross-workspace tools, and fixes that stopped removed group members from accepting old invitations and private channel names from leaking into previews.</li>
+          <li>Built real-time chat features over Socket.IO: a redesigned message input with mention dropdown, thread pins, read/unread state and “Seen by” receipts, typing indicators, drafts, scroll stability, and message search with attachment-type filters and jump-to-message.</li>
+          <li>Built a mention system covering users, channels, threads, files, folders, objects and boards, with server endpoints that resolve renamed or deleted mentions.</li>
+          <li>Wrote Node.js APIs with Fastify, Prisma and PostgreSQL: conflict detection (409) for concurrent edits of recurring meetings, server-side message validation, retries for failed S3 attachment cleanup, safety checks before deleting a workspace, and a 90-day drive trash purge.</li>
+          <li>Worked on boards and drive: a Gantt planning view overhaul, custom fields, group-by, dependency warnings before deletes and a favourites bar.</li>
+          <li>Built React and TypeScript UI components from Figma designs for five breakpoints (chat header, input panel, emoji/GIF pickers, media preview, context menus) with Claude Code and Figma MCP.</li>
+          <li>Worked in a PR-review, CI-driven workflow (GitHub Actions) with unit (Vitest) and end-to-end (Playwright) tests, three-language i18n and production error monitoring (Sentry).</li>
         </ul>
-        <h4>Construction Takeoff &amp; Estimation Tool</h4>
+        <h4>Construction Takeoff &amp; Estimation Tool <span class="cv-aside">· React, Ant Design, PDFTron WebViewer, xBIM, i18next</span></h4>
         <ul>
-          <li>Built an app to measure areas and quantities on uploaded PDF drawings.</li>
-          <li>Integrated PDFTron for PDF markup and xBIM for BIM (IFC) models.</li>
+          <li>Front-end developer for 3+ years (700+ commits, 2022–2025) on a cloud construction takeoff product where estimators measure areas, lengths and volumes on PDF drawings and turn them into bills of quantities.</li>
+          <li>Built drawing markup features on PDFTron WebViewer: line, area and reduction annotations, a draggable toolbar, multi-select and copy/paste of annotations, and print quality settings.</li>
+          <li>Built and maintained the rows and calculation module, which links measurements to material quantities through variables and formulas, with reductions, row autocomplete and new project columns.</li>
+          <li>Built object, row and structure templates and control folders, with template search, CSV import/export of row templates and creating annotations straight from a template on the toolbar.</li>
+          <li>Integrated xBIM for BIM (IFC) models next to PDF drawings, extended the export to third-party estimating software (CSV, JSON), and localized new modules with i18next.</li>
         </ul>
       </article>
 
@@ -142,6 +153,7 @@
           <h3>Laravel &amp; Node.js Developer — Techno Brigade InfoTech</h3>
           <p class="cv-meta">Mar 2020 – Apr 2022 · Surat</p>
         </div>
+        <p class="cv-stack">Tech stack: Node.js, Express.js, Laravel, MySQL, Firebase, Material UI, Bootstrap, PM2</p>
         <ul>
           <li>Built VIPMe, a paid one-to-one video platform for celebrities and consultants, with Stripe payments, Agora video calls and automated session reminders.</li>
           <li>Built Laravel REST APIs for the IMA doctor-directory app (South Gujarat).</li>
@@ -155,9 +167,11 @@
           <h3>PHP Developer — Universal Technologies</h3>
           <p class="cv-meta">Jan 2019 – Feb 2020 · Bardoli</p>
         </div>
+        <p class="cv-stack">Tech stack: PHP, MySQL, Bootstrap, jQuery, Ajax</p>
         <ul>
           <li>Developed the website for Atique Health Care.</li>
           <li>Built a GST billing and stock management software product in PHP.</li>
+          <li>Built a daily expense and income software with PHP, MySQL, Bootstrap, jQuery and Ajax that tracks each user’s daily expenses and income and generates reports.</li>
         </ul>
       </article>
     </section>
@@ -165,7 +179,7 @@
     <section class="cv-section" aria-labelledby="cv-projects">
       <h2 id="cv-projects">Personal Projects</h2>
       <div class="cv-item">
-        <h3>Saileela Travel — Travel Website <span class="cv-aside">· <a href="https://saileelatravel.com">saileelatravel.com</a></span></h3>
+        <h3>Saileela Travel — Travel Website <span class="cv-aside">· React, TypeScript, Vite, Framer Motion · <a href="https://saileelatravel.com">saileelatravel.com</a></span></h3>
         <p>Built and maintain the live website for a travel business.</p>
       </div>
       <div class="cv-item">
